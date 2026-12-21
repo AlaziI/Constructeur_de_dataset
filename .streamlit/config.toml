@@ -1,0 +1,21 @@
+# Configuration de l'interface (lue quand Streamlit est lancé depuis la racine du dépôt, voir lancer.sh)
+[server]
+address = "127.0.0.1"        # accessible uniquement depuis cette machine (documents de l'université)
+port = 8501
+headless = true
+maxUploadSize = 500          # Mo par fichier
+enableStaticServing = true   # polices et logo de static/ (aucune ressource chargée depuis Internet)
+
+[browser]
+gatherUsageStats = false     # aucune statistique d'usage envoyée à Streamlit
+
+[client]
+toolbarMode = "minimal"      # masque le bouton « Deploy »
+
+# Même identité visuelle que l'interface du détecteur (dépôt séparé)
+[theme]
+base = "dark"
+primaryColor = "#22d3ee"
+backgroundColor = "#070a12"
+secondaryBackgroundColor = "#0f1422"
+textColor = "#e6ebf5"

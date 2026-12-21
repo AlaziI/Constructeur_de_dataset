@@ -1,0 +1,27 @@
+# Dépendances Python du constructeur de dataset (Python 3.12 ou plus récent ; testé avec Python 3.14).
+# Les versions sont figées pour que l'installation soit identique sur toutes les machines.
+# Outils système à installer à part (voir MISE_EN_PLACE.md) : poppler-utils, LibreOffice et, facultatif, Tesseract.
+
+# Interface
+streamlit==1.65.0
+
+# Fournisseurs d'IA
+anthropic==1.12.1          # Claude
+openai==3.26.1             # tous les autres (Gemini, Groq, OpenRouter, Mistral, Hugging Face, OpenAI, Ollama)
+
+# Lecture des documents
+python-docx==1.2.0
+python-pptx==1.0.2
+pypdf==6.19.0              # secours si pdftotext (poppler-utils) est absent
+pdf2image==1.17.0          # OCR des PDF scannés
+pytesseract==0.3.13        # OCR (moteur Tesseract à installer à part)
+pillow==12.3.0
+
+# Données et audit des raccourcis
+pandas==3.0.3
+numpy==2.4.6
+pyarrow==25.0.1
+scikit-learn==1.9.0
+
+# Tests
+pytest==9.0.3

@@ -1,0 +1,101 @@
+# Configuration du constructeur de dataset francophone (Humain vs IA).
+# Toutes ces valeurs sont modifiables dans l'interface ; ce fichier fixe les valeurs par défaut.
+
+[decoupage]
+mots_min = 200          # taille minimale d'un segment humain
+mots_max = 400          # taille maximale d'un segment humain
+mots_min_document = 150 # un fichier qui donne moins de mots (après nettoyage) est ignoré
+segments_max_par_document = 10  # 0 = tous ; limite le coût des API et équilibre le dataset entre documents
+
+[extraction]
+images = false        # true : lire les images par OCR (dans le corpus de l'UAM, ce sont surtout des photos)
+processus = 2         # fichiers lus en parallèle (2 conseillé avec 8 Go de RAM)
+
+[echantillon]
+taille = 400          # segments humains envoyés aux générateurs (1 par document, quotas par discipline)
+
+[nettoyage]
+couper_bibliographie = true   # supprime tout ce qui suit « Références », « Bibliographie »…
+couper_annexes = true         # supprime tout ce qui suit « Annexes »
+couper_pages_liminaires = true  # supprime couverture, jury, dédicace, remerciements, résumé, sommaire (avant « Introduction »)
+supprimer_citations = true    # (Dupont, 2019), [12]… : absents des textes IA, ce serait un raccourci pour le modèle
+exclure_fichiers_liminaires = true  # ignore les fichiers séparés « Dédicace.doc », « PAGE DE GARDE.doc », « Annexes.doc »…
+motif_fichiers_exclus = "d[ée]dicace|remerciement|page.?de.?garde|sommaire|r[ée]sum|abstract|abr[ée]viation|sigle|liste.?des|table.?des|annexe|anex|ent[êe]te|couverture|curriculum|bibliograph|glossaire|avant.?propos"
+ocr = false                   # true : lire aussi les PDF scannés par OCR (lent ; erreurs d'OCR = raccourci pour le détecteur)
+ocr_langue = "fra"            # langue Tesseract (paquet tesseract-ocr-fra)
+ocr_dpi = 300
+
+[generation]
+types_prompt = ["formel", "synthese", "reformulation", "etudiant", "fidele"]
+mode_confidentiel = false     # true : seuls des mots-clés du segment sont envoyés aux API (pas le texte)
+graine = 42
+tolerance_longueur = [0.6, 1.5]   # longueur IA acceptée, relativement au segment humain
+essais_max = 2                    # nouvel essai si la réponse est hors longueur ou pas en français
+pause_entre_appels = 0.5          # secondes, pour ménager les limites de débit
+
+# Générateurs. « fournisseur » : identifiant du catalogue (constructeur/fournisseurs.py) :
+#   gemini, groq, openrouter, mistral (gratuits) · huggingface (crédit d'essai) · ollama (local)
+#   anthropic, openai (payants) · compatible_openai (tout autre service, avec url_base et variable_cle).
+# Les clés se saisissent dans l'écran « Fournisseurs IA » (enregistrées dans .env, jamais dans Git).
+# Les modèles évoluent : l'écran « Fournisseurs IA » liste ceux réellement disponibles avec votre clé.
+# « rpm » (facultatif) : requêtes par minute à ne pas dépasser (sinon valeur prudente du catalogue).
+
+[[generateurs]]
+nom = "Gemini"
+fournisseur = "gemini"
+modele = "gemini-2.5-flash"
+actif = true
+
+[[generateurs]]
+nom = "Groq"
+fournisseur = "groq"
+modele = "openai/gpt-oss-120b"
+actif = true
+
+[[generateurs]]
+nom = "OpenRouter"
+fournisseur = "openrouter"
+modele = "openai/gpt-oss-120b:free"
+actif = true
+
+[[generateurs]]
+nom = "Mistral"
+fournisseur = "mistral"
+modele = "mistral-small-latest"
+actif = true
+
+[[generateurs]]
+nom = "Hugging Face"
+fournisseur = "huggingface"
+modele = "openai/gpt-oss-120b"
+actif = false
+
+[[generateurs]]
+nom = "Llama 3 8B (local, Ollama)"
+fournisseur = "ollama"
+modele = "llama3:latest"
+actif = true
+
+[[generateurs]]
+nom = "Claude"
+fournisseur = "anthropic"
+modele = "claude-haiku-5-5"
+actif = true
+
+[[generateurs]]
+nom = "GPT"
+fournisseur = "openai"
+modele = "gpt-4o-mini"
+actif = true
+
+[export]
+ratio_train = 0.70
+ratio_validation = 0.15
+ratio_test = 0.15
+regrouper_par = "auto"   # auto | dossier | document : ce qui ne doit jamais être partagé entre train et test
+# « auto » : un dossier d'au plus 10 fichiers (ex. Medecine/0001 Prénom Nom/) = une seule thèse découpée en
+# plusieurs fichiers ou versions → tout le dossier va dans le même ensemble ; dans un dossier plus fourni
+# (DEPOT 2021/), chaque fichier est un document à part.
+tirets_uniformes = true         # tirets de ponctuation (cadratin, demi-cadratin, « - ») remplacés dans les deux classes
+garder_paires_completes = true   # un segment humain n'est exporté que si sa version IA a réussi (classes équilibrées)
+pseudonymiser = true             # noms de dossiers et de fichiers (souvent ceux des auteurs) remplacés par des pseudonymes

@@ -1,0 +1,37 @@
+# Clés d'API : jamais dans Git
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Documents, caches et datasets produits (données de l'université) : jamais dans Git
+donnees/*
+!donnees/entree/
+donnees/entree/*
+!donnees/entree/.gitkeep
+
+# Documents bureautiques, archives et fichiers de données, où qu'ils se trouvent
+*.pdf
+*.doc
+*.docx
+*.ppt
+*.pptx
+*.odt
+*.rtf
+*.zip
+*.parquet
+*.jsonl
+*.csv
+
+# Environnements et caches Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Divers
+.vscode/
+.idea/
+.DS_Store
+*.log
