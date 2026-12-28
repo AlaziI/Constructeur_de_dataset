@@ -12,6 +12,7 @@ indiquées en A.10. Pour la présentation de l'outil et de la méthode, voir le 
 ## Sommaire
 
 - [Vue d'ensemble](#vue-densemble)
+- [Installation automatique en une commande](#installation-automatique-en-une-commande-installersh)
 - [Partie A : installation locale](#partie-a--installation-locale)
   - A.1 Configuration matérielle
   - A.2 Logiciels système
@@ -58,6 +59,53 @@ Tout ce que l'outil lit ou produit reste dans des emplacements **ignorés par Gi
 | `donnees/cache/` | textes extraits, échantillon, versions IA : c'est ce qui permet de reprendre un travail interrompu |
 | `donnees/reglages.json` | choix faits dans l'interface |
 | `donnees/sortie/` | dataset exporté |
+
+---
+
+## Installation automatique en une commande (installer.sh)
+
+Le script `installer.sh` exécute à votre place les étapes A.2, A.4 et A.5, et prépare A.7, sur Ubuntu 24.04 ou plus
+récent (ou Debian 13 ou plus récent) :
+
+```bash
+git clone https://github.com/AlaziI/Constructeur_de_dataset.git
+```
+
+```bash
+cd Constructeur_de_dataset
+```
+
+```bash
+./installer.sh
+```
+
+```bash
+./lancer.sh
+```
+
+Si `git` n'est pas encore installé : `sudo apt install git`.
+
+| Étape | Action | Section du guide |
+|---|---|---|
+| 1 | installe les paquets système qui manquent ; `sudo` demande votre mot de passe seulement s'il manque quelque chose | A.2 |
+| 2 | vérifie Python (3.12 ou plus récent) et les outils de lecture des documents | A.2 |
+| 3 | crée l'environnement Python `.venv`, installe `requirements.txt` et vérifie que tout se charge | A.4 |
+| 4 | crée le fichier `.env` sans clé s'il n'existe pas et, avec `--avec-ollama`, installe Ollama et son modèle | A.7 |
+| 5 | lance les tests automatiques | A.5 |
+
+| Option | Effet |
+|---|---|
+| `--avec-ocr` | ajoute la lecture des PDF scannés et des images (`tesseract-ocr`, `tesseract-ocr-fra`) ; l'OCR reste à activer à l'écran 1 |
+| `--avec-ollama` | installe Ollama avec son script officiel et télécharge le modèle prévu par `config.toml` (environ 5 Go) |
+| `--sans-systeme` | n'installe aucun paquet système (pas de `sudo`) : signale seulement ce qui manque |
+| `--sans-tests` | saute les tests finaux |
+| `--aide` | affiche l'aide |
+
+Le script peut être relancé autant de fois que nécessaire : un fichier `.env` existant et le dossier `donnees/` ne sont
+jamais modifiés ; un environnement `.venv` trop ancien ou cassé est recréé. Il reste ensuite à ajouter au moins un
+fournisseur d'IA (A.7), puis à construire un premier dataset (A.8).
+
+Pour comprendre chaque étape ou faire l'installation à la main, suivre la partie A.
 
 ---
 
@@ -161,7 +209,8 @@ tests n'appellent aucune API, ne coûtent rien et fabriquent eux-mêmes leurs do
 
 Ouvrir ensuite http://127.0.0.1:8501 dans un navigateur. **Ctrl+C** dans le terminal arrête l'outil.
 
-Le message « Pas de fichier .env » est normal au premier lancement : il disparaît une fois une clé enregistrée (A.7).
+Le message « Pas de fichier .env » est normal après une installation à la main : il disparaît une fois une clé
+enregistrée (A.7).
 
 **Sans le script**, ou pour choisir un autre port :
 
@@ -651,7 +700,8 @@ d'environnement :
 
 | Symptôme | Cause probable | Solution |
 |---|---|---|
-| `lancer.sh` : « Environnement Python absent » | `.venv/` n'existe pas à la racine du dépôt | refaire A.4 |
+| `lancer.sh` : « Environnement Python absent » | `.venv/` n'existe pas à la racine du dépôt | lancer `./installer.sh`, ou refaire A.4 |
+| `installer.sh` s'arrête à une étape | cause affichée juste au-dessus du message | la corriger puis relancer `./installer.sh` : il reprend sans rien perdre |
 | `lancer.sh` : « Le port 8501 est déjà utilisé » | l'outil tourne déjà | ouvrir http://127.0.0.1:8501, ou arrêter le processus indiqué |
 | `./lancer.sh: Permission non accordée` | droit d'exécution perdu | `chmod +x lancer.sh`, ou `bash lancer.sh` |
 | `pip install` ne trouve pas une version | Python trop ancien | installer Python 3.12 ou plus récent (A.2) et recréer `.venv` |

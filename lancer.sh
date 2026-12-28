@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 PY="$PWD/.venv/bin/python"
-[ -x "$PY" ] || { echo "✗ Environnement Python absent : voir « Installation » dans le README." >&2; exit 1; }
+[ -x "$PY" ] || { echo "✗ Environnement Python absent : lancez d'abord ./installer.sh" >&2; exit 1; }
 if ss -ltn "sport = :8501" | grep -q LISTEN; then
   pid=$(ss -ltnp "sport = :8501" 2>/dev/null | grep -o 'pid=[0-9]*' | head -1 | cut -d= -f2)
   echo "✗ Le port 8501 est déjà utilisé${pid:+ (processus $pid)} : l'interface tourne sans doute déjà dans un autre terminal." >&2

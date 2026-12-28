@@ -23,7 +23,19 @@ d'API n'y sont pas, et `.gitignore` empêche de les y ajouter par erreur. Chacun
 
 ## Installation (Ubuntu)
 
-Python 3.12 ou plus récent (testé avec Python 3.14).
+En une commande, sur Ubuntu 24.04 ou plus récent :
+
+```bash
+git clone https://github.com/AlaziI/Constructeur_de_dataset.git
+cd Constructeur_de_dataset
+./installer.sh
+```
+
+Le script installe les paquets système manquants, l'environnement Python et les bibliothèques, crée le fichier `.env`
+et lance les tests. Options : `--avec-ocr` (PDF scannés), `--avec-ollama` (génération en local, sans clé),
+`--sans-systeme`, `--sans-tests`, `--aide`.
+
+Ou étape par étape, avec Python 3.12 ou plus récent (testé avec Python 3.14) :
 
 ```bash
 sudo apt install git python3 python3-venv poppler-utils               # PDF (pdftotext)
@@ -135,6 +147,7 @@ Constructeur_de_dataset/
 ├── generer_dataset.py      pipeline en ligne de commande (--sans-ocr, --sans-images, --processus 2…)
 ├── echantillonner.py       tirage de l'échantillon en ligne de commande
 ├── generation_manuelle.py  lots de consignes et import de réponses rédigées hors de l'outil
+├── installer.sh            prépare la machine en une commande
 ├── lancer.sh               lance l'interface (accessible uniquement depuis cette machine)
 ├── config.toml             valeurs par défaut ; les choix faits dans l'interface vont dans donnees/reglages.json
 ├── static/                 polices et logo (servis localement)
